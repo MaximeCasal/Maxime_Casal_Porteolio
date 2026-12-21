@@ -1,46 +1,39 @@
-# Portfolio Maxime Casal — version finale, site statique
+# Portfolio professionnel de Maxime Casal
 
-Design : fond blanc cassé, vert profond, navigation et cartes modernes. Les photos complémentaires restent à ajouter.
+Site vitrine statique consacré à mon parcours et à mes travaux en cybersécurité, gouvernance, gestion des risques et conformité.
 
-## Structure
+## Architecture
 
-- `index.html` — accueil, réflexion, projets et convictions.
-- `about.html` — mon histoire.
-- `vision.html` — ma vision de la GRC.
-- `projets.html` — réalisations personnelles et expériences.
-- `orivane.html` — présentation d’Orivane ISRA.
-- `styles.css` / `app.js` — design et interactions.
-- `site-config.js` — **seul fichier à configurer** après la mise en ligne d’Orivane.
-- `assets/` — portrait temporaire issu du CV, CV français le plus récent.
+- `index.html` — présentation, travaux professionnels, projet personnel, sujets d'étude et formation.
+- `projets.html` — répertoire des projets personnels.
+- `parcours.html` — expériences, formation et certifications obtenues.
+- `styles.css` — identité visuelle et responsive design.
+- `app.js` — navigation mobile, animations et fenêtre de contact.
+- `site-config.js` — URL publique du projet Orivane.
+- `assets/` — portrait et CV au format PDF.
 
-## Relier Orivane au portfolio
+Les anciennes URL `about.html`, `vision.html` et `orivane.html` sont conservées sous forme de redirections légères afin d'éviter les liens cassés.
 
-Une fois Orivane déployé sur son propre projet Vercel :
+## Fonctionnement
 
-1. Ouvrir `site-config.js`.
-2. Remplacer `orivaneUrl: ""` par **l’URL HTTPS exacte** de l’application, par exemple `orivaneUrl: "https://mon-app.vercel.app"` (exemple uniquement).
-3. Publier/pousser uniquement le dépôt du portfolio.
+Le portfolio est un site HTML, CSS et JavaScript sans étape de compilation, backend, base de données ou dépendance externe.
 
-Les boutons « Explorer l’application » de l’accueil, de la page projets et de la page Orivane pointeront alors automatiquement vers le site externe et s’ouvriront dans un nouvel onglet. Sans cette adresse, les boutons sont volontairement inactifs ; les pages de présentation restent accessibles.
+- Le bouton CV ouvre `assets/Maxime_Casal_CV_FR.pdf`.
+- Le bouton Contact ouvre une fenêtre contenant l'adresse e-mail et le profil LinkedIn.
+- Les liens Orivane ouvrent directement l'étude interactive dans un nouvel onglet.
 
-**Aucune copie de Django, aucune base SQLite, aucun Web Worker/Pyodide ni accès d’écriture GitHub n’est inclus dans ce portfolio.** Le déploiement d’Orivane doit être géré dans son propre projet.
+L'URL d'Orivane est centralisée dans `site-config.js`. Le lien explicite présent dans le HTML sert de solution de repli si le fichier de configuration ne peut pas être chargé.
 
-## Publication sur Vercel
+## Tester localement
 
-Cette version est un site **HTML/CSS/JavaScript statique** : importer son propre dépôt dans Vercel, sans étape de build nécessaire. Les liens internes sont relatifs et les cinq pages utilisent le même style.
+Le site peut être ouvert directement depuis `index.html`. Pour reproduire un hébergement HTTP local :
 
-## Fonctionnalités
+```bash
+python -m http.server 8000
+```
 
-- Animations réactivées à chaque entrée dans le champ de vision, en montée comme en descente, et réduction du mouvement respectée.
-- Popup de contact avec affichage de l’adresse et bouton de copie ; pas de `mailto:`.
-- CV disponible depuis le header, y compris sur mobile ; plus de lien CV dans le footer.
-- Texte de pied de page « Conçu pour raconter ».
-- Orivane reste une application hébergée et administrée séparément.
+Puis ouvrir `http://localhost:8000/`.
 
-## Note concernant les visuels
+## Déploiement
 
-Le visuel « tableau de bord Orivane » visible dans le portfolio est une **illustration conceptuelle**, pas une capture du vrai produit. Il sera remplacé lorsqu’une capture sera disponible. Le portrait actuel est celui extrait du CV et pourra être remplacé par une photo de meilleure qualité.
-
-## Tester en local
-
-Ouvrir `index.html` dans un navigateur ou exécuter `python3 -m http.server 8000` puis visiter `http://localhost:8000/`.
+Le dépôt peut être importé tel quel dans Vercel. Aucune commande de build n'est nécessaire.
